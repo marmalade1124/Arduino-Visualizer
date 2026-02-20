@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-board-bg: #006468;
+  --color-pin-gold: #cfaa3e;
+  --color-pin-inactive: #e5e7eb;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+}

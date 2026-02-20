@@ -1,0 +1,19 @@
+﻿
+> arduino-visual-ide-ext@0.0.1 build:webview
+> webpack --config webpack.webview.config.js --mode development
+
+[32mΓ£ö[0m [33mConsole Ninja[0m extension is connected to [33mWebpack[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+asset [1m[32mwebview.js[39m[22m 938 bytes [1m[32m[emitted][39m[22m (name: main) 1 related asset
+[1m./src/webview/index.tsx[39m[22m 39 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m [1m[31m[2 errors][39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/webview/index.tsx[39m[22m [1m[32m[39m[22m
+[1m[tsl] [1m[31mERROR[39m[22m[1m
+      TS18002: The 'files' list in config file 'tsconfig.json' is empty.[39m[22m
+ts-loader-default_ced3190eafd615f7
+
+[1m[31mERROR[39m[22m in [1m./src/webview/index.tsx[39m[22m
+[1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/ts-loader/index.js):
+[1m[31mError[39m[22m[1m: [1m[31merror[39m[22m[1m while parsing tsconfig.json
+    at Object.loader (C:\Users\razie\Downloads\Code Projects\Hand\arduino-visual-ide-ext\node_modules\ts-loader\dist\index.js:18:18)[39m[22m
+
+webpack 5.105.2 compiled with [1m[31m2 errors[39m[22m in 363 ms
