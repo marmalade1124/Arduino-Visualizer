@@ -14,6 +14,16 @@ A VS Code extension that provides a real-time, interactive 2D visualization of y
 - **I2C Awareness**: Smart parser allows multiple devices to safely share the I2C bus (A4/SDA, A5/SCL) without triggering a false conflict.
 - **PWM Validation**: Gives an orange warning if `analogWrite()` is attempting to use a pin that lacks hardware PWM support.
 
+## Installation
+
+1. Download the `arduino-visual-ide-ext-0.0.1.vsix` file from the repository's root directory or releases page.
+2. Open VS Code.
+3. Go to the **Extensions** tab (`Ctrl+Shift+X` or `Cmd+Shift+X`).
+4. Click the **"..." (Views and More Actions)** icon at the top right of the Extensions panel.
+5. Select **"Install from VSIX..."** from the dropdown menu.
+6. Browse to the downloaded `.vsix` file and select it.
+7. Once installed, the extension is ready to use!
+
 ## Usage
 
 1. Open your Arduino project or simply open an `.ino` or `.cpp` file in VS Code.
