@@ -1,19 +1,16 @@
-﻿
+
 > arduino-visual-ide-ext@0.0.1 build:webview
 > webpack --config webpack.webview.config.js --mode development
 
-[32mΓ£ö[0m [33mConsole Ninja[0m extension is connected to [33mWebpack[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
-asset [1m[32mwebview.js[39m[22m 938 bytes [1m[32m[emitted][39m[22m (name: main) 1 related asset
-[1m./src/webview/index.tsx[39m[22m 39 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m [1m[31m[2 errors][39m[22m
-
-[1m[31mERROR[39m[22m in [1m./src/webview/index.tsx[39m[22m [1m[32m[39m[22m
-[1m[tsl] [1m[31mERROR[39m[22m[1m
-      TS18002: The 'files' list in config file 'tsconfig.json' is empty.[39m[22m
-ts-loader-default_ced3190eafd615f7
-
-[1m[31mERROR[39m[22m in [1m./src/webview/index.tsx[39m[22m
-[1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/ts-loader/index.js):
-[1m[31mError[39m[22m[1m: [1m[31merror[39m[22m[1m while parsing tsconfig.json
-    at Object.loader (C:\Users\razie\Downloads\Code Projects\Hand\arduino-visual-ide-ext\node_modules\ts-loader\dist\index.js:18:18)[39m[22m
-
-webpack 5.105.2 compiled with [1m[31m2 errors[39m[22m in 363 ms
+[32m✔[0m [33mConsole Ninja[0m extension is connected to [33mWebpack[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+asset [1m[32mwebview.js[39m[22m 1.21 MiB [1m[32m[emitted][39m[22m (name: main) 1 related asset
+orphan modules 1.43 MiB [1m[33m[orphan][39m[22m 1688 modules
+runtime modules 1.07 KiB 6 modules
+cacheable modules 1.18 MiB
+  modules by path [1m./node_modules/[39m[22m 1.11 MiB 26 modules
+  modules by path [1m./src/webview/[39m[22m 78.7 KiB
+    modules by path [1m./src/webview/components/*.tsx[39m[22m 16.9 KiB 2 modules
+    modules by path [1m./src/webview/utils/*.ts[39m[22m 6.88 KiB 2 modules
+    modules by path [1m./src/webview/*.css[39m[22m 53.4 KiB 2 modules
+    [1m./src/webview/index.tsx[39m[22m 1.61 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+webpack 5.105.2 compiled [1m[32msuccessfully[39m[22m in 4305 ms

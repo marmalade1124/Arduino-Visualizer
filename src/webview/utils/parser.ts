@@ -1,6 +1,9 @@
 import type { PinAssignment } from '../types';
 
 export function parseArduinoCode(code: string): PinAssignment[] {
+  // 0. Pre-process: Strip single-line and multi-line C++ comments to prevent false parsing
+  const cleanCode = code.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '');
+
   // Temporary map to collect all variable names assigned to a specific pin
   // Key: Pin (e.g., '13' or 'A0'), Value: Array of assigned object info
   const pinMap = new Map<string, {name: string, type: 'generic' | 'servo' | 'led' | 'button'}[]>();
@@ -18,7 +21,7 @@ export function parseArduinoCode(code: string): PinAssignment[] {
   let match;
 
   // Extract Servo Objects first
-  while ((match = servoObjectRegex.exec(code)) !== null) {
+  while ((match = servoObjectRegex.exec(cleanCode)) !== null) {
       servoNames.add(match[1]);
   }
 
@@ -28,7 +31,7 @@ export function parseArduinoCode(code: string): PinAssignment[] {
       // Create a dynamic regex for each servo name: servoName.attach(pin)
       const attachRegex = new RegExp(`${servoName}\\.attach\\s*\\(\\s*([a-zA-Z0-9]+)\\s*(?:,.*)?\\)`, 'g');
       let attachMatch;
-      while ((attachMatch = attachRegex.exec(code)) !== null) {
+      while ((attachMatch = attachRegex.exec(cleanCode)) !== null) {
           let pin: string = attachMatch[1];
           if (/^\d+$/.test(pin)) {
               pin = parseInt(pin, 10).toString();
@@ -40,7 +43,7 @@ export function parseArduinoCode(code: string): PinAssignment[] {
   });
 
   // Extract variables
-  while ((match = varRegex.exec(code)) !== null) {
+  while ((match = varRegex.exec(cleanCode)) !== null) {
     const name = match[1];
     let pin: string = match[2];
     
@@ -54,7 +57,7 @@ export function parseArduinoCode(code: string): PinAssignment[] {
   }
 
   // Extract macros
-  while ((match = defineRegex.exec(code)) !== null) {
+  while ((match = defineRegex.exec(cleanCode)) !== null) {
     const name = match[1];
     let pin: string = match[2];
     
@@ -69,7 +72,7 @@ export function parseArduinoCode(code: string): PinAssignment[] {
 
   // 5. Matches: pinMode(pin, OUTPUT) or pinMode(pin, INPUT_PULLUP)
   const pinModeRegex = /pinMode\s*\(\s*([a-zA-Z0-9_]+)\s*,\s*(OUTPUT|INPUT_PULLUP|INPUT)\s*\)/g;
-  while ((match = pinModeRegex.exec(code)) !== null) {
+  while ((match = pinModeRegex.exec(cleanCode)) !== null) {
       const pinOrVar = match[1];
       const mode = match[2];
       
@@ -103,7 +106,7 @@ export function parseArduinoCode(code: string): PinAssignment[] {
   const pwmPins = new Set(['3', '5', '6', '9', '10', '11']);
   const warningPins = new Set<string>();
 
-  while ((match = analogWriteRegex.exec(code)) !== null) {
+  while ((match = analogWriteRegex.exec(cleanCode)) !== null) {
       const pinOrVar = match[1];
       
       // Determine actual pin

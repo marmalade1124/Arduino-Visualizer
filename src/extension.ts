@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
+import debounce from 'lodash.debounce';
 
 export function activate(context: vscode.ExtensionContext) {
 	console.log('Arduino Visual IDE is now active!');
@@ -75,14 +76,14 @@ export function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(disposable);
 }
 
-function sendActiveEditorCode(panel: vscode.WebviewPanel | undefined) {
+const sendActiveEditorCode = debounce((panel: vscode.WebviewPanel | undefined) => {
 	if (!panel || !vscode.window.activeTextEditor) {
 		return;
 	}
 
 	const code = vscode.window.activeTextEditor.document.getText();
 	panel.webview.postMessage({ type: 'updateCode', code });
-}
+}, 300);
 
 function getWebviewContent(webview: vscode.Webview, extensionPath: string) {
 	// Local path to main script and css run in the webview

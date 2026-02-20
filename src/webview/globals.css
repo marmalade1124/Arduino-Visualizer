@@ -4,9 +4,20 @@
   --color-board-bg: #006468;
   --color-pin-gold: #cfaa3e;
   --color-pin-inactive: #e5e7eb;
+  
+  /* Map Tailwind colors to VS Code theme variables */
+  --color-slate-900: var(--vscode-editor-background, #0f172a);
+  --color-slate-800: var(--vscode-sideBar-background, #1e293b);
+  --color-slate-700: var(--vscode-widget-border, #334155);
+  
+  --color-slate-100: var(--vscode-editor-foreground, #f1f5f9);
+  --color-slate-200: var(--vscode-editor-foreground, #e2e8f0);
+  --color-slate-400: var(--vscode-descriptionForeground, #94a3b8);
 }
 
 body {
-  background-color: #0f172a;
-  color: #f8fafc;
+  background-color: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
 }
